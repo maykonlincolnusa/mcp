@@ -90,6 +90,27 @@ where `<absolute path to your server code>` is the absolute path to the server c
 
 Inspector will run your server on locahost (for instance: http://127.0.0.1:6274). You can then open your browser and connect to the server. For up to date instructions on how to use Inspector, please refer to the [official documentation](https://modelcontextprotocol.io/docs/tools/inspector).
 
+#### Windows notes
+
+When testing a local server from PowerShell, use an absolute path for `--directory`. This avoids path resolution differences between PowerShell, CMD, Git Bash, and MCP clients.
+
+Example using `aws-documentation-mcp-server`:
+
+```powershell
+npx @modelcontextprotocol/inspector uv --directory "C:\Users\<user>\mcp\src\aws-documentation-mcp-server\awslabs\aws_documentation_mcp_server" run server.py
+```
+
+Common Windows checks:
+
+- If `uv` is not recognized, reopen VS Code and PowerShell after installing it, then run `uv --version`.
+- If `python` resolves to the wrong version, verify Python 3.10 with `python --version` or install it with `uv python install 3.10`.
+- If `node` or `npx` is not recognized, install Node.js and reopen the terminal.
+- If PowerShell blocks script execution, check the current policy with `Get-ExecutionPolicy -List` and use your organization's approved policy.
+- If Inspector cannot find the server, replace relative paths with an absolute Windows path.
+- Before committing, run `pre-commit run --all-files`.
+
+Do not commit AWS credentials, `.env` files, access keys, secret keys, or session tokens. Use AWS profiles instead of hardcoded keys.
+
 ### Tests
 
 ![Codecov](https://img.shields.io/codecov/c/github/awslabs/mcp?link=https%3A%2F%2Fapp.codecov.io%2Fgh%2Fawslabs%2Fmcp)
